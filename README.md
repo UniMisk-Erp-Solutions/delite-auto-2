@@ -10,7 +10,13 @@ A second page, the **3D explorer**, lets you orbit a see-through Innova and hove
 | --- | --- |
 | `/` | Landing page: 3D scroll story, then the shop sections |
 | `/product` | 3D explorer: ghost-glass body, 25 shoppable parts (hover to preview, click to pin the card) |
-| `/shop` | Catalogue: search, categories, sort, pagination (built to take thousands of products) |
+| `/catalogue` | The original accessories catalogue: search, categories, sort, pagination (was `/shop`) |
+| `/shop`, `/product/:slug`, `/cars`, `/brands`, `/deals`, `/about`, `/blog`, `/faq`, `/contact`, `/cart`, `/login`, `/account`, `/policies/*` … | The store: ported from the Delite Auto reference app (`client/src/clone`), restyled with the Delite theme and reachable from the nav's menu. `/store` is that app's own home page |
+| `/admin` | Admin portal (CMS, products, orders, payments, reviews, dealers, analytics, settings). Sign-in at `/admin/login` |
+| `/dealer` | Dealer (B2B) portal, a separate page load with its own sign-in |
+
+The store pages need their backend (tables + Edge Functions) on the Supabase project: see
+[`docs/CLONE-BACKEND.md`](docs/CLONE-BACKEND.md). Without it they still render, using the built-in mock catalogue.
 
 ## Run it on a new computer
 

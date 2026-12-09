@@ -1,0 +1,262 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Styles for the ported store pages (cart, shop, account, admin ...).
+   Design system = the Delite one in src/styles.css: flat surfaces, dark #0b0b0c / warm off-white,
+   ONE accent, Syne for headings and Inter for everything else. Colour, font and radius tokens live in
+   tailwind.config.js, so a change there re-skins every page. */
+
+@layer base {
+  body.store-body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    line-height: 1.5;
+  }
+  .store-body h1,
+  .store-body h2,
+  .store-body h3,
+  .store-body h4 {
+    @apply font-display;
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+  .store-body ::selection {
+    background: #e5401c;
+    color: #fff;
+  }
+  .store-body a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply max-w-[1280px] mx-auto px-5 sm:px-6 lg:px-8;
+  }
+  .container-wide {
+    @apply max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10;
+  }
+  .inset-wide-l {
+    padding-left: max(1.25rem, calc((100vw - 1320px) / 2 + 1.25rem));
+  }
+  @media (min-width: 640px) {
+    .inset-wide-l {
+      padding-left: max(2rem, calc((100vw - 1320px) / 2 + 2rem));
+    }
+  }
+  @media (min-width: 1024px) {
+    .inset-wide-l {
+      padding-left: max(2.5rem, calc((100vw - 1320px) / 2 + 2.5rem));
+    }
+  }
+
+  /* buttons: flat, one accent. (The Delite landing's own .btn lives in styles.css; these are the
+     store's button classes and never reuse the bare ".btn" name on an element.) */
+  .c-btn {
+    @apply inline-flex items-center justify-center gap-2 font-sans font-semibold text-[13.5px] px-6 py-3.5 rounded-md transition-colors duration-150 whitespace-nowrap;
+  }
+  .btn-primary {
+    @apply c-btn bg-accent text-white hover:bg-accent-600 active:bg-accent-700;
+  }
+  .btn-dark {
+    @apply c-btn bg-ink text-white hover:bg-charcoal-soft;
+  }
+  .btn-outline {
+    @apply c-btn bg-transparent border border-ink text-ink hover:bg-ink hover:text-white;
+  }
+  .btn-outline-light {
+    @apply c-btn bg-transparent border border-white/40 text-white hover:bg-white hover:text-ink;
+  }
+  .btn-ghost {
+    @apply c-btn bg-transparent text-ink hover:bg-steel-50 px-4;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-widish text-accent;
+  }
+
+  .section-pad {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+  .section-pad-compact {
+    @apply py-8 sm:py-10 lg:py-12;
+  }
+  .section-pad-normal {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+  .section-pad-large {
+    @apply py-20 sm:py-28 lg:py-32;
+  }
+
+  .price {
+    @apply tabular-nums;
+  }
+
+  .card-surface {
+    @apply bg-white border border-line shadow-card rounded-lg;
+  }
+
+  .btn-pill {
+    @apply inline-flex items-center justify-center gap-2 font-sans font-semibold text-[13.5px] px-6 py-3 rounded-md transition-[color,background-color,border-color,transform,box-shadow] duration-150 whitespace-nowrap active:scale-[0.98] motion-reduce:active:scale-100;
+  }
+  .btn-pill-gold {
+    @apply btn-pill bg-accent text-white hover:bg-accent-600;
+  }
+  .btn-pill-dark {
+    @apply btn-pill bg-ink text-white hover:bg-charcoal-soft;
+  }
+  .btn-pill-outline {
+    @apply btn-pill bg-transparent border border-ink text-ink hover:bg-ink hover:text-white;
+  }
+  .btn-pill-solid-brand {
+    @apply btn-pill bg-ink border border-ink text-white hover:bg-charcoal-soft;
+  }
+
+  .pill-tab {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-md text-[13.5px] font-semibold border border-line text-steel-700 bg-white transition-colors whitespace-nowrap;
+  }
+  .pill-tab-active {
+    @apply pill-tab bg-ink text-white border-ink;
+  }
+
+  .segment-tabs {
+    @apply inline-flex items-center max-w-full rounded-md border border-line bg-white p-[3px] overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden;
+  }
+  .segment-tab {
+    @apply inline-flex items-center gap-1.5 px-3 sm:px-3.5 h-[26px] sm:h-[28px] rounded text-[10.5px] sm:text-[11px] font-semibold text-steel-500 bg-transparent border border-transparent transition-colors whitespace-nowrap shrink-0;
+  }
+  .segment-tab-active {
+    @apply segment-tab bg-ink text-white border-ink;
+  }
+
+  .rail-control-btn {
+    @apply grid place-items-center w-7 h-7 sm:w-8 sm:h-8 rounded-md border border-line bg-white text-ink transition-colors hover:border-ink disabled:opacity-30 disabled:pointer-events-none disabled:hover:border-line;
+  }
+
+  .category-tile-media {
+    @apply flex h-36 w-full shrink-0 items-center justify-center;
+  }
+  .category-tile-media > img {
+    @apply block h-auto max-h-full w-auto max-w-[88%] object-contain;
+  }
+  .category-tile-media > svg {
+    @apply block h-14 w-14 shrink-0 text-steel-300;
+  }
+  .category-strip-label {
+    @apply flex min-h-[2.5rem] w-full items-start justify-center text-center text-[14.5px] leading-snug text-steel-500 transition-colors;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .group:hover .category-strip-label {
+      @apply text-ink;
+    }
+  }
+
+  .heading-upper {
+    @apply font-display uppercase tracking-tightish;
+  }
+  .heading {
+    @apply font-display normal-case tracking-tightish;
+  }
+}
+
+@layer utilities {
+  .mask-fade-x {
+    mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+  }
+}
+
+/* Admin appearance modes. Both are flat here (the original "glass" mode used blurred gradient
+   panels); the setting still exists, it just keeps the Delite flat look. */
+.admin-glass {
+  background: #eeeeeb;
+  color: #0b0b0c;
+}
+.admin-glass main {
+  background: transparent;
+}
+.admin-glass .card-surface {
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px rgba(11, 11, 12, 0.06);
+}
+.admin-glass .btn-dark,
+.admin-glass .btn-outline {
+  border-radius: 8px;
+}
+.admin-sidebar-nav {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
+}
+.admin-sidebar-nav::-webkit-scrollbar {
+  width: 6px;
+}
+.admin-sidebar-nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+.admin-sidebar-nav::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.27);
+  border-radius: 999px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .admin-glass *,
+  .admin-legacy * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Motion: scroll reveals (components/motion/Reveal.tsx) and the route fade-in (components/Layout.tsx).
+   Named .c-reveal so it never collides with the landing page's own .reveal. */
+.c-reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 0.6s cubic-bezier(0.22, 0.7, 0.2, 1), transform 0.6s cubic-bezier(0.22, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.c-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.page-in {
+  animation: page-in 0.38s cubic-bezier(0.22, 0.7, 0.2, 1) backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .c-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .page-in {
+    animation: none;
+  }
+}
+
+@keyframes strip-rotate-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.strip-rotate-in {
+  animation: strip-rotate-in 0.4s cubic-bezier(0.22, 0.7, 0.2, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .strip-rotate-in {
+    animation: none;
+  }
+}

@@ -1,0 +1,268 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  /* Site default: headings are uppercase display type unless a specific heading opts out via
+     the .heading utility below (see Documentations MD/frontend-foundation-uiux-refactor.md for
+     why this stays a base-layer default rather than every heading declaring it explicitly —
+     most pages have no case class at all and rely on this). */
+  h1, h2, h3, h4 {
+    @apply font-display uppercase;
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+  ::selection {
+    background: #e1571f;
+    color: #fff;
+  }
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+  :focus-visible {
+    outline: 2px solid #e1571f;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply max-w-[1280px] mx-auto px-5 sm:px-6 lg:px-8;
+  }
+
+  /* Wider than .container-page — for content-heavy homepage sections (category strip, product
+     carousels) that the Figma renders using more of the viewport than the site's other pages,
+     but still a CONTAINED block with real outer margin at desktop widths, not edge-to-edge (a
+     max-width equal to the viewport, e.g. 1440px at a 1440px viewport, leaves zero auto-margin
+     and reads as full-bleed — deliberately kept narrower than that). Scoped to Home.tsx/Hero.tsx
+     only; .container-page is untouched for every other page. */
+  .container-wide {
+    @apply max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10;
+  }
+
+  /* Replicates .container-wide's LEFT inset (auto-margin + padding) for content that lives
+     inside a full-bleed, edge-to-edge element (e.g. VehicleShopSplit's diagonal banner) rather
+     than inside .container-wide itself — so that content's left edge lines up with every
+     .container-wide section above/below it at every viewport width, not just one. */
+  .inset-wide-l {
+    padding-left: max(1.25rem, calc((100vw - 1320px) / 2 + 1.25rem));
+  }
+  @media (min-width: 640px) {
+    .inset-wide-l {
+      padding-left: max(2rem, calc((100vw - 1320px) / 2 + 2rem));
+    }
+  }
+  @media (min-width: 1024px) {
+    .inset-wide-l {
+      padding-left: max(2.5rem, calc((100vw - 1320px) / 2 + 2.5rem));
+    }
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 font-sans font-semibold text-[13.5px] tracking-wide uppercase px-6 py-3.5 transition-colors duration-150 whitespace-nowrap;
+  }
+  .btn-primary {
+    @apply btn bg-accent text-white hover:bg-accent-600 active:bg-accent-700;
+  }
+  .btn-dark {
+    @apply btn bg-ink text-white hover:bg-charcoal-soft;
+  }
+  .btn-outline {
+    @apply btn bg-transparent border border-ink text-ink hover:bg-ink hover:text-white;
+  }
+  .btn-outline-light {
+    @apply btn bg-transparent border border-white/40 text-white hover:bg-white hover:text-ink;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-ink hover:bg-steel-50 px-4;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widish text-accent;
+  }
+
+  /* Legacy universal spacing class — being migrated to the intentional section-pad-* tokens
+     below (see Documentations MD/frontend-foundation-uiux-refactor.md). Delete once no
+     consumers remain (grep the repo first). */
+  .section-pad {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+
+  .section-pad-compact {
+    @apply py-8 sm:py-10 lg:py-12;
+  }
+  .section-pad-normal {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+  .section-pad-large {
+    @apply py-20 sm:py-28 lg:py-32;
+  }
+
+  .price {
+    @apply font-mono tabular-nums;
+  }
+
+  .card-surface {
+    @apply bg-white border border-line shadow-card;
+  }
+
+  /* Figma-homepage pill primitives — see Documentations MD/figma-homepage-redesign.md.
+     Kept separate from .btn-* above so the existing pages keep their current buttons. */
+  .btn-pill {
+    @apply inline-flex items-center justify-center gap-2 font-sans font-semibold text-[13.5px] px-6 py-3 rounded-full transition-[color,background-color,border-color,transform,box-shadow] duration-150 whitespace-nowrap active:scale-[0.97] motion-reduce:active:scale-100;
+  }
+  .btn-pill-gold {
+    @apply btn-pill bg-gold text-ink hover:bg-gold-600;
+  }
+  .btn-pill-dark {
+    @apply btn-pill bg-ink text-white hover:bg-brand-900;
+  }
+  .btn-pill-outline {
+    @apply btn-pill bg-transparent border border-brand-600 text-brand-700 hover:bg-brand-600 hover:text-white;
+  }
+
+  .pill-tab {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-[13.5px] font-semibold uppercase tracking-wide border border-line text-steel-700 bg-white transition-colors whitespace-nowrap;
+  }
+  .pill-tab-active {
+    @apply pill-tab bg-ink text-white border-ink;
+  }
+
+  /* Compact segmented control — Figma "Shop by Top Categories" selector (PillTabs
+     variant="segmented"). One outer bordered capsule, buttons immediately adjacent (no gap
+     between them, only the outer border), active = dark fill, inactive = transparent. Both
+     .segment-tab and .segment-tab-active share the same padding/height/border so switching the
+     active tab never changes any button's size (no layout jump). Never wraps to a second row
+     (that would break the single-row capsule shape) — on a narrow viewport where the tabs don't
+     fit, the whole capsule scrolls horizontally instead, same convention as Rail's carousels. */
+  .segment-tabs {
+    @apply inline-flex items-center max-w-full rounded-full border border-line bg-white p-[3px] overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden;
+  }
+  .segment-tab {
+    @apply inline-flex items-center gap-1.5 px-3 sm:px-3.5 h-[26px] sm:h-[28px] rounded-full text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-wide text-steel-500 bg-transparent border border-transparent transition-colors whitespace-nowrap shrink-0;
+  }
+  .segment-tab-active {
+    @apply segment-tab bg-ink text-white border-ink;
+  }
+
+  /* Solid brand-fill pill — the ProductCard Add to Cart button's "Added to Cart" success state.
+     Shares .btn-pill's shape with .btn-pill-outline so the button never changes size when its
+     state flips (only the fill/border/text colour transition). */
+  .btn-pill-solid-brand {
+    @apply btn-pill bg-brand-600 border border-brand-600 text-white hover:bg-brand-700 hover:border-brand-700;
+  }
+
+  /* Small circular rail-scroll control — the Figma arrows next to "View All" in a home category
+     section header (distinct from Rail's own edge-overlay arrows, which stay square/circle as
+     used elsewhere). 28-32px, neutral border, disabled state fades rather than disappears so the
+     header layout never jumps. */
+  .rail-control-btn {
+    @apply grid place-items-center w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-line bg-white text-ink transition-colors hover:border-ink disabled:opacity-30 disabled:pointer-events-none disabled:hover:border-line;
+  }
+
+  /* CategoryIconStrip — the Figma "category tile": bare product art (no disc, ring, fill or
+     shadow) above a grey label. The fixed-height media slot keeps every image on one centerline
+     regardless of its own aspect ratio; the reserved label height keeps two-line labels from
+     shifting anything. Hover is a label colour change only, gated behind
+     `(hover: hover) and (pointer: fine)` because this project's Tailwind build does not scope
+     `hover:` variants to real pointers (a tap would otherwise leave a stuck hover on touch). */
+  .category-tile-media {
+    @apply flex h-36 w-full shrink-0 items-center justify-center;
+  }
+  .category-tile-media > img {
+    @apply block h-auto max-h-full w-auto max-w-[88%] object-contain;
+  }
+  .category-tile-media > svg {
+    @apply block h-14 w-14 shrink-0 text-steel-300;
+  }
+  .category-strip-label {
+    @apply flex min-h-[2.5rem] w-full items-start justify-center text-center text-[14.5px] leading-snug text-steel-500 transition-colors;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .group:hover .category-strip-label {
+      @apply text-ink;
+    }
+  }
+
+  /* Explicit, self-documenting heading-case utilities — replace ad hoc `normal-case` overrides
+     fighting the base h1-h4 uppercase rule above. .heading-upper is the site default spelled out
+     (identical to doing nothing); .heading opts a specific heading into sentence/title case. */
+  .heading-upper {
+    @apply font-display uppercase tracking-tightish;
+  }
+  .heading {
+    @apply font-display normal-case tracking-tightish;
+  }
+}
+
+@layer utilities {
+  .mask-fade-x {
+    mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+  }
+}
+/* Admin appearance modes. Glass is scoped to Admin; storefront styles remain unchanged. */
+.admin-glass {
+  background: radial-gradient(circle at 85% 0%, #ddd8ff 0, transparent 35%),
+    radial-gradient(circle at 15% 28%, #d9f1ff 0, transparent 38%), #f2f3f8;
+  color: #20253b;
+}
+.admin-glass main { background: transparent; }
+.admin-glass aside[aria-hidden] { background: transparent; }
+.admin-glass .card-surface {
+  background: rgba(255,255,255,.68);
+  border: 1px solid rgba(255,255,255,.84);
+  border-radius: 22px;
+  box-shadow: 0 14px 38px rgba(31,38,88,.08), inset 0 1px 0 rgba(255,255,255,.8);
+  backdrop-filter: blur(20px);
+}
+.admin-glass > aside { background: rgba(26,30,61,.89); backdrop-filter: blur(24px); }
+.admin-glass > div > header { background: rgba(255,255,255,.64); border-color: rgba(255,255,255,.7); backdrop-filter: blur(20px); }
+.admin-glass .btn-dark { border-radius: 12px; }
+.admin-glass .btn-outline { border-radius: 12px; }
+.admin-legacy .card-surface { box-shadow: 0 3px 16px rgba(19,27,51,.04); }
+.admin-sidebar-nav { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.28) transparent; }
+.admin-sidebar-nav::-webkit-scrollbar { width: 6px; }
+.admin-sidebar-nav::-webkit-scrollbar-track { background: transparent; }
+.admin-sidebar-nav::-webkit-scrollbar-thumb { background: rgba(255,255,255,.27); border-radius: 999px; }
+.admin-sidebar-nav::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,.46); }
+@media (prefers-reduced-motion: reduce) {
+  .admin-glass *, .admin-legacy * { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+/* ───────── Motion ─────────
+   Scroll reveals (components/motion/Reveal.tsx) and the route fade-in (components/Layout.tsx).
+   Compositor-only (opacity + transform) and fully disabled by prefers-reduced-motion. */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 0.6s cubic-bezier(0.22, 0.7, 0.2, 1), transform 0.6s cubic-bezier(0.22, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+@keyframes page-in {
+  from { opacity: 0; transform: translate3d(0, 10px, 0); }
+  to { opacity: 1; transform: none; }
+}
+/* `backwards` (not `both`): once finished nothing is left applied to the page. */
+.page-in { animation: page-in 0.38s cubic-bezier(0.22, 0.7, 0.2, 1) backwards; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .page-in { animation: none; }
+}
+
+/* Product-page trust strip: each message slides/fades in as the strip rotates. */
+@keyframes strip-rotate-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.strip-rotate-in { animation: strip-rotate-in 0.4s cubic-bezier(0.22, 0.7, 0.2, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .strip-rotate-in { animation: none; }
+}

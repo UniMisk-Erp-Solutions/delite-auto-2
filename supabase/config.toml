@@ -18,3 +18,55 @@ sql_paths = ["./seed.sql"]
 [storage]
 enabled = true
 file_size_limit = "50MiB"
+
+# ---------------------------------------------------------------------------------------------
+# Edge Functions (the store backend). verify_jwt = false means the platform gateway does not require a
+# JWT; those functions check the caller themselves. They are the ones visitors call while signed OUT:
+# supabase-js then sends the project's publishable key as the bearer token, and the new-style
+# sb_publishable_ keys are not JWTs, so a gateway JWT check would reject every anonymous call.
+# ---------------------------------------------------------------------------------------------
+[functions.analytics-track]
+verify_jwt = false
+
+# Called by Razorpay's servers, not a signed-in Supabase user — authenticated instead via the
+# provider's own HMAC signature over the raw request body (RAZORPAY_WEBHOOK_SECRET), verified
+# inside the function itself. See Documentations MD/delite-payments.md.
+[functions.razorpay-webhook]
+verify_jwt = false
+
+# These accept signed-out visitors (guest checkout, public images) or check the session themselves.
+# Matches the live settings on 2026-12-07; without it a plain `functions deploy` would turn them off.
+[functions.create-order]
+verify_jwt = false
+
+[functions.payment-create]
+verify_jwt = false
+
+[functions.payment-verify]
+verify_jwt = false
+
+[functions.catalog-media]
+verify_jwt = false
+
+[functions.submit-review]
+verify_jwt = false
+
+# public catalogue + forms (read-only / rate limited inside the function)
+[functions.catalog-products]
+verify_jwt = false
+
+[functions.catalog-categories]
+verify_jwt = false
+
+[functions.catalog-product-detail]
+verify_jwt = false
+
+[functions.contact-submit]
+verify_jwt = false
+
+[functions.checkout-quote]
+verify_jwt = false
+
+# dealer portal: verifies the dealer session itself (public.brand needs no session at all)
+[functions.dealer-portal]
+verify_jwt = false

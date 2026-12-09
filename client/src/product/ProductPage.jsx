@@ -245,7 +245,7 @@ export default function ProductPage() {
         <button type="button" className="dock__tool" onClick={() => setResetKey((k) => k + 1)}>
           Reset view
         </button>
-        <a className="btn btn--solid dock__cta" href="/shop">
+        <a className="btn btn--solid dock__cta" href="/catalogue">
           View more products
           <Icon name="arrow" size={18} />
         </a>

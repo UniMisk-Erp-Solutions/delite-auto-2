@@ -2,7 +2,10 @@
   "name": "innova-3d-landing",
   "private": true,
   "version": "0.1.0",
-  "workspaces": ["client", "server"],
+  "workspaces": [
+    "client",
+    "server"
+  ],
   "scripts": {
     "dev": "concurrently -n server,client -c blue,magenta \"npm run dev -w server\" \"npm run dev -w client\"",
     "build": "npm run build -w client",
@@ -10,7 +13,10 @@
     "seed:generate": "node scripts/generate-seed.mjs",
     "seed:push": "node scripts/seed-remote.mjs",
     "models:upload": "node scripts/upload-models.mjs",
-    "xray:find": "node scripts/find-xray-parts.mjs"
+    "xray:find": "node scripts/find-xray-parts.mjs",
+    "backend:sql": "node scripts/build-backend-sql.mjs",
+    "backend:functions": "node scripts/deploy-functions.mjs",
+    "backend:secrets": "node scripts/deploy-functions.mjs secrets"
   },
   "devDependencies": {
     "concurrently": "^9.0.1"

@@ -2,6 +2,21 @@ import { useEffect, useRef, useState } from 'react';
 import { BRAND } from './config.js';
 import { useShop } from './shopStore.js';
 import { Icon } from './components/Bits.jsx';
+import { PagesMenu } from './components/PagesMenu.jsx';
+
+// every page of the store, reachable from the nav's menu (plain links: each page is its own page load)
+const STORE_PAGES = [
+  { href: '/shop', label: 'Shop' },
+  { href: '/cars', label: 'Car models' },
+  { href: '/brands', label: 'Brands' },
+  { href: '/deals', label: 'Deals & offers' },
+  { href: '/about', label: 'Our store' },
+  { href: '/blog', label: 'Blog' },
+  { href: '/faq', label: 'FAQs' },
+  { href: '/contact', label: 'Contact' },
+  { href: '/account', label: 'My account' },
+  { href: '/dealer', label: 'Dealer portal' },
+];
 
 export const SECTION_IDS = ['home', 'finder', 'categories', 'interior', 'gps', 'trending', 'stats', 'reviews', 'services', 'brands', 'footer'];
 
@@ -70,15 +85,18 @@ export function Nav() {
           <a href="#categories">Carpets</a>
           <a href="#trending">Trending</a>
           <a href="/product">3D Explorer</a>
-          <a href="/shop">All products</a>
+          <a href="/catalogue">All products</a>
           <a href="#reviews">Reviews</a>
           <a href="#brands">Brands</a>
         </nav>
-        <a className="btn btn--outline cartbtn" href="#trending" aria-label={`Cart, ${count} items`}>
-          <Icon name="cart" size={18} />
-          <span>Cart</span>
-          {count > 0 && <b className="cartbtn__n">{count}</b>}
-        </a>
+        <div className="nav__right">
+          <a className="btn btn--outline cartbtn" href="#trending" aria-label={`Cart, ${count} items`}>
+            <Icon name="cart" size={18} />
+            <span>Cart</span>
+            {count > 0 && <b className="cartbtn__n">{count}</b>}
+          </a>
+          <PagesMenu items={STORE_PAGES} />
+        </div>
       </div>
     </header>
   );
