@@ -51,6 +51,6 @@ if (mode === 'secrets') {
     console.error('supabase/functions/.env not found. Copy supabase/functions/.env.example to it and fill in what you have.');
     process.exit(1);
   }
-  process.exit(run(['secrets', 'set', '--env-file', file, ...target]));
+  process.exit(run(['secrets', 'set', '--env-file', file, ...extra, ...target]));
 }
 process.exit(run(['functions', 'deploy', ...extra, '--use-api', ...target]));
