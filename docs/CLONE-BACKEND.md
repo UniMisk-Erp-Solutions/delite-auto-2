@@ -5,19 +5,18 @@ need its backend: 60 SQL migrations and 35 Edge Functions. They are in `supabase
 `20260101000000_init.sql` (products, newsletter, `models` bucket) – none of their tables clash with it
 (checked by applying all 61 migrations in order on a scratch Postgres).
 
-## 1. Tables, policies, buckets – SQL you run yourself
+## 1. Tables, policies, buckets – ONE SQL file, run once
 
-Open **Dashboard → SQL Editor → New query**, paste a file, **Run**, then the next one. In this order, each once:
+1. Dashboard → Authentication → Users → **Add user** (your email + a password, tick *Auto Confirm User*).
+2. Open `supabase/master.sql`, replace `you@example.com` in its last block with that email (Ctrl+F finds it).
+3. Dashboard → **SQL Editor → New query**, paste the whole file, **Run** once. If the dashboard asks about
+   "destructive operations", confirm (it is only `drop … if exists`).
 
-| file | what it creates |
-|---|---|
-| `supabase/manual-sql/01-part-1-of-5.sql` | profiles, orders, reviews, CMS, blog, media buckets, analytics v2 |
-| `supabase/manual-sql/02-part-2-of-5.sql` | analytics reports, payments, wishlist, contact, e-mail log, admin reporting, deals page |
-| `supabase/manual-sql/03-part-3-of-5.sql` | review stats, dealer portal foundation + purchase tables |
-| `supabase/manual-sql/04-part-4-of-5.sql` | dealer portal completion – adds the `dealer_manager` role, so it has to be committed on its own |
-| `supabase/manual-sql/05-part-5-of-5.sql` | dealer slug / order tracking, security hardening, rate limits, uploads-via-function, profile lock |
+That creates every table, policy, function and bucket (60 migrations) and makes you the admin owner. The file is not
+re-runnable: if it stops with an error, send me the error rather than running it twice.
 
-Part 5 closes direct browser uploads (uploads then go through the `media-upload` function), so deploy the functions (step 3) soon after it. Re-generate the parts any time with `npm run backend:sql`.
+Fallback if the browser struggles with the 250 KB paste: `supabase/manual-sql/01…05-part-N-of-5.sql` hold the same SQL
+in order (each run once), then `supabase/first-admin.sql`. Regenerate both with `npm run backend:sql`.
 
 **Not included on purpose:** `supabase/optional/20261207130100_require_admin_mfa.sql` makes two-factor sign-in
 mandatory for admins. Apply it only after every admin has enrolled an authenticator app under
@@ -25,10 +24,8 @@ Admin → Settings → Security, otherwise they can't reach anything else.
 
 ## 2. First admin
 
-1. Dashboard → Authentication → Users → **Add user** (email + password, tick *Auto Confirm User*).
-2. Put that email into `supabase/first-admin.sql` and run it. Then sign in at `/admin/login`.
-
-Later admins are created from Admin → Settings → Users (owner only).
+Already done by the last block of `master.sql`. To do it later or for someone else, create the Auth user and run
+`supabase/first-admin.sql` with their email. More admins can then be added in Admin → Settings → Users (owner only).
 
 ## 3. Edge Functions – needs a personal access token
 
